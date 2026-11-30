@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:myportofolio_mobile/config.dart';
 import 'package:myportofolio_mobile/models/experience.dart';
+import 'package:myportofolio_mobile/models/skill.dart';
 
 /// Exception thrown when an API request returns a non-2xx status code.
 class ApiException implements Exception {
@@ -84,4 +85,31 @@ class ApiClient {
     }
     throw ApiException(response.statusCode, response.body);
   }
+  
+  Future<List<Skill>> getSkills() async {
+    final response = await _client.get(
+      _uri('/api/v1/skill/'),
+      headers: const {'Accept': 'application/json'},
+    );
+    _ensureSuccess(response);
+
+    final decoded = jsonDecode(response.body) as List<dynamic>;
+    return decoded
+        .map((item) => Skill.fromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
+  Future<Skill> createSkill(
+    Skill skill, {
+    required String token,
+  }) async {
+    final response = await _client.post(
+      _uri('/api/v1/skill/'),
+      headers: {'Accept': 'application/json', 'Content-Type':'application/json; charset=UTF-8', 'Authorization': 'Token $token'},
+      body: jsonEncode(skill.toJson())
+    );
+    _ensureSuccess(response);
+    return Skill.fromJson(jsonDecode(response.body));
+  }
+
 }
