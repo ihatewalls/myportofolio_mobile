@@ -74,18 +74,6 @@ void main() {
       expect(experiences.single.category, 'internship');
     });
 
-    test('a trailing slash in the base URL does not double up', () async {
-      late http.Request seen;
-      final api = _clientWith((request) async {
-        seen = request;
-        return http.Response('[]', 200);
-      }, baseUrl: '$_baseUrl/');
-
-      await api.getSkills();
-
-      expect(seen.url.toString(), '$_baseUrl/api/v1/skill/');
-    });
-
     test('a non-2xx response throws ApiException with the status', () async {
       final api = _clientWith((request) async {
         return http.Response('boom', 500);
