@@ -28,7 +28,7 @@ class ItemCard extends StatelessWidget {
               ),
             );
           if (item.name == "Add Experience") {
-            if (await ensureLoggedIn(context)) return;
+            if (!await ensureLoggedIn(context)) return;
             if (!context.mounted) return;
             Navigator.push(
               context,
@@ -38,7 +38,7 @@ class ItemCard extends StatelessWidget {
             );
           }
           if (item.name == "Add Skill") {
-            if (await ensureLoggedIn(context)) return;
+            if (!await ensureLoggedIn(context)) return;
             if (!context.mounted) return;
             Navigator.push(
               context,
