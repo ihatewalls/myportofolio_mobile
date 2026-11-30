@@ -27,7 +27,8 @@ class MyHomePage extends StatelessWidget {
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         backgroundColor: Theme.of(context).colorScheme.primary,
-        actions: [                                           // added
+        actions: [
+          // added
           IconButton(
             icon: const Icon(Icons.person_outline, color: Colors.white),
             tooltip: 'About Me',

@@ -8,7 +8,8 @@ class AboutMePage extends StatelessWidget {
 
   static const String _eyebrow = 'COMPUTER SCIENCE · UNIVERSITAS INDONESIA';
   static const String _name = 'Ridho';
-  static const String _bio = 'CS Student at Fasilkom UI. Love CTFs but not that good.';
+  static const String _bio =
+      'CS Student at Fasilkom UI. Love CTFs but not that good.';
   static const String _npm = '2506606212';
   static const String _program = 'S1 Ilmu Komputer';
 
@@ -100,7 +101,9 @@ class AboutMePage extends StatelessWidget {
                         ..hideCurrentSnackBar()
                         ..showSnackBar(
                           SnackBar(
-                            content: Text('${link.label} copied: ${link.value}'),
+                            content: Text(
+                              '${link.label} copied: ${link.value}',
+                            ),
                           ),
                         );
                     },
