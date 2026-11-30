@@ -7,7 +7,7 @@ import 'package:myportofolio_mobile/models/experience.dart';
 import 'package:myportofolio_mobile/models/skill.dart';
 import 'package:myportofolio_mobile/services/api_client.dart';
 
-const _baseUrl = 'https://musthofa-ridho-myportofolio.pws.cs.ui.ac.id/api/v1';
+const _baseUrl = 'https://musthofa-ridho-myportofolio.pws.cs.ui.ac.id';
 
 const _skillJson = <String, dynamic>{
   'id': '11111111-1111-1111-1111-111111111111',
