@@ -18,7 +18,7 @@ jobs:
       min_coverage: 0
       timeout_minutes: 15
 
-    build_apk:
+  build_apk:
     needs: build
     runs-on: ubuntu-latest
     steps:
