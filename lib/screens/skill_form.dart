@@ -83,6 +83,7 @@ class _SkillFormPageState extends State<SkillFormPage> {
       if (mounted) setState(() => _isSubmitting = false);
     }
   }
+
   final List<String> _categories = [
     'Language',
     'Programming Language',

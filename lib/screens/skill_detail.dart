@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/models/skill.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
@@ -70,9 +69,7 @@ class SkillDetail extends StatelessWidget {
                       // === Description ===
                       Text(
                         skill.description,
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          height: 1.5,
-                        ),
+                        style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
                       ),
                     ],
                   ),

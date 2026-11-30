@@ -69,9 +69,7 @@ class ExperienceDetail extends StatelessWidget {
                       // === Description ===
                       Text(
                         experience.description,
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          height: 1.5,
-                        ),
+                        style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
                       ),
                     ],
                   ),
