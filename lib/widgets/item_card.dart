@@ -51,7 +51,7 @@ class ItemCard extends StatelessWidget {
               MaterialPageRoute(builder: (context) => const ExperienceList()),
             );
           }
-          if (item.name == "Show Experiences") {
+          if (item.name == "Show Skills") {
             Navigator.push(
               context,
               MaterialPageRoute(builder: (context) => const SkillList()),
