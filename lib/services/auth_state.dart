@@ -20,7 +20,7 @@ class AuthState extends ChangeNotifier {
     final current = _token;
     if (current == null) return;
     try {
-      _apiClient.logout(token: current);
+      await _apiClient.logout(token: current);
     } on ApiException catch (e) {
       debugPrint('Server logout failed: $e');
     } catch (e) {
