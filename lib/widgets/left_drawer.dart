@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:myportofolio_mobile/screens/experience_list.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
 import 'package:myportofolio_mobile/screens/skill_form.dart';
+import 'package:myportofolio_mobile/screens/skill_list.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 import 'package:myportofolio_mobile/theme_notifier.dart';
@@ -62,7 +64,7 @@ class LeftDrawer extends StatelessWidget {
               /*
               TODO: Add a route to ExperienceFormPage after creating it.
               */
-              if (await ensureLoggedIn(context)) return;
+              if (!await ensureLoggedIn(context)) return;
               if (!context.mounted) return;
               Navigator.pushReplacement(
                 context,
@@ -78,11 +80,43 @@ class LeftDrawer extends StatelessWidget {
               /*
               TODO: Add a route to SkillFormPage after creating it.
               */
-              if (await ensureLoggedIn(context)) return;
+              if (!await ensureLoggedIn(context)) return;
               if (!context.mounted) return;
               Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(builder: (context) => SkillFormPage()),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.add_circle_outline),
+            title: const Text('Show Skills'),
+            // Navigate to the Add Skill screen
+            onTap: () async {
+              /*
+              TODO: Add a route to SkillFormPage after creating it.
+              */
+              if (!await ensureLoggedIn(context)) return;
+              if (!context.mounted) return;
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => SkillList()),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.add_circle_outline),
+            title: const Text('Show Experiences'),
+            // Navigate to the Add Skill screen
+            onTap: () async {
+              /*
+              TODO: Add a route to SkillFormPage after creating it.
+              */
+              if (!await ensureLoggedIn(context)) return;
+              if (!context.mounted) return;
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => ExperienceList()),
               );
             },
           ),
