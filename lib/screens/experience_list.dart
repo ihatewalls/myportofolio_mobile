@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/models/experience.dart';
+import 'package:myportofolio_mobile/screens/experience_detail.dart';
 import 'package:myportofolio_mobile/services/api_client.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
 import 'package:provider/provider.dart';
@@ -98,6 +99,14 @@ class _ExperienceListState extends State<ExperienceList> {
                 return ListTile(
                   title: Text(exp.title),
                   subtitle: Text(exp.description),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ExperienceDetail(experience: exp),
+                      ),
+                    );
+                  },
                 );
               },
             ),
