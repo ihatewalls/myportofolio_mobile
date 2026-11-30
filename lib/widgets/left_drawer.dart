@@ -6,6 +6,7 @@ import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 import 'package:myportofolio_mobile/theme_notifier.dart';
 import 'package:provider/provider.dart';
+
 // TODO: Import ExperienceFormPage after creating it
 
 class LeftDrawer extends StatelessWidget {
@@ -20,9 +21,7 @@ class LeftDrawer extends StatelessWidget {
         children: [
           const DrawerHeader(
             // TODO: Add the drawer header
-            decoration: BoxDecoration(
-              color: Colors.indigo,
-            ),
+            decoration: BoxDecoration(color: Colors.indigo),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -37,15 +36,12 @@ class LeftDrawer extends StatelessWidget {
                 SizedBox(height: 10),
                 Text(
                   'Explore personal experiences!',
-                  style: TextStyle(
-                    fontSize: 15,
-                    color: Colors.white,
-                  ),
+                  style: TextStyle(fontSize: 15, color: Colors.white),
                 ),
               ],
             ),
           ),
-          
+
           // TODO: Add the navigation entries
           ListTile(
             leading: const Icon(Icons.home_outlined),
@@ -54,9 +50,7 @@ class LeftDrawer extends StatelessWidget {
             onTap: () {
               Navigator.pushReplacement(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => MyHomePage(),
-                ),
+                MaterialPageRoute(builder: (context) => MyHomePage()),
               );
             },
           ),
@@ -71,10 +65,9 @@ class LeftDrawer extends StatelessWidget {
               if (await ensureLoggedIn(context)) return;
               if (!context.mounted) return;
               Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => ExperienceFormPage(),
-              ));
+                context,
+                MaterialPageRoute(builder: (context) => ExperienceFormPage()),
+              );
             },
           ),
           ListTile(
@@ -88,10 +81,9 @@ class LeftDrawer extends StatelessWidget {
               if (await ensureLoggedIn(context)) return;
               if (!context.mounted) return;
               Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => SkillFormPage(),
-              ));
+                context,
+                MaterialPageRoute(builder: (context) => SkillFormPage()),
+              );
             },
           ),
           SwitchListTile(

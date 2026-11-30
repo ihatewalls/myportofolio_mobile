@@ -24,19 +24,19 @@ class _LoginScreenState extends State<LoginScreen> {
       _isSubmitting = true;
     });
     final auth = context.read<AuthState>();
-    try{
+    try {
       await auth.login(_username, _password);
       if (!mounted) return;
-      Navigator.pop(context, true); 
+      Navigator.pop(context, true);
     } on ApiException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-                ..hideCurrentSnackBar()
-                ..showSnackBar(
-                  SnackBar(content: Text('Login failed (${e.statusCode})'))
-                );
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text('Login failed (${e.statusCode})')),
+        );
     } finally {
-      if(mounted){
+      if (mounted) {
         setState(() {
           _isSubmitting = false;
         });

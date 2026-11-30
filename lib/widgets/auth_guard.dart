@@ -7,9 +7,12 @@ import 'package:provider/provider.dart';
 Future<bool> ensureLoggedIn(BuildContext context) async {
   // TODO: If context.read<AuthState>().isLoggedIn is true, return true immediately.
   // Otherwise push LoginScreen with Navigator.push<bool>(...) and return loggedIn ?? false.
-  if(context.read<AuthState>().isLoggedIn){
+  if (context.read<AuthState>().isLoggedIn) {
     return true;
   }
-  final loggedIn = await Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const LoginScreen()));
+  final loggedIn = await Navigator.pushReplacement(
+    context,
+    MaterialPageRoute(builder: (_) => const LoginScreen()),
+  );
   return loggedIn ?? false;
 }

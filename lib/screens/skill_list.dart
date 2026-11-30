@@ -64,7 +64,7 @@ class _SkillListState extends State<SkillList> {
           }
 
           final skills = snapshot.data ?? const <Skill>[];
-          if (skills.isEmpty){
+          if (skills.isEmpty) {
             return RefreshIndicator(
               onRefresh: _reload,
               child: SingleChildScrollView(
@@ -90,17 +90,17 @@ class _SkillListState extends State<SkillList> {
           // (showing skill.title, skill.techStack, and skill.description)
           // and navigates to SkillDetail(skill: skill) on tap.
           return RefreshIndicator(
-              onRefresh: _reload,
-              child: ListView.builder(
-                      itemCount: skills.length,
-                      itemBuilder: (context, index) {
-                        final exp = skills[index];
-                        return ListTile(
-                          title: Text(exp.title),
-                          subtitle: Text(exp.description),
-                        );
-                      },
-                    ),
+            onRefresh: _reload,
+            child: ListView.builder(
+              itemCount: skills.length,
+              itemBuilder: (context, index) {
+                final exp = skills[index];
+                return ListTile(
+                  title: Text(exp.title),
+                  subtitle: Text(exp.description),
+                );
+              },
+            ),
           );
         },
       ),

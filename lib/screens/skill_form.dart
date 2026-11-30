@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 // TODO: Import the drawer created earlier
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
+
 class SkillFormPage extends StatefulWidget {
   const SkillFormPage({super.key});
 
@@ -14,7 +15,6 @@ class _SkillFormPageState extends State<SkillFormPage> {
   String _description = "";
   String _category = "Language"; // default
 
-
   final List<String> _categories = [
     'Language',
     'Programming Language',
@@ -25,11 +25,7 @@ class _SkillFormPageState extends State<SkillFormPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Center(
-          child: Text(
-            'Add Skill Form',
-          ),
-        ),
+        title: const Center(child: Text('Add Skill Form')),
         backgroundColor: Colors.indigo,
         foregroundColor: Colors.white,
       ),
@@ -90,7 +86,7 @@ class _SkillFormPageState extends State<SkillFormPage> {
                   },
                 ),
               ),
-          
+
               // === Category ===
               Padding(
                 padding: const EdgeInsets.all(8.0),
@@ -103,10 +99,12 @@ class _SkillFormPageState extends State<SkillFormPage> {
                   ),
                   initialValue: _category,
                   items: _categories
-                      .map((category) => DropdownMenuItem(
-                            value: category,
-                            child: Text(category),
-                          ))
+                      .map(
+                        (category) => DropdownMenuItem(
+                          value: category,
+                          child: Text(category),
+                        ),
+                      )
                       .toList(),
                   onChanged: (String? newValue) {
                     setState(() {
@@ -122,8 +120,7 @@ class _SkillFormPageState extends State<SkillFormPage> {
                   padding: const EdgeInsets.all(8.0),
                   child: ElevatedButton(
                     style: ButtonStyle(
-                      backgroundColor:
-                          WidgetStateProperty.all(Colors.indigo),
+                      backgroundColor: WidgetStateProperty.all(Colors.indigo),
                     ),
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
@@ -163,7 +160,7 @@ class _SkillFormPageState extends State<SkillFormPage> {
                   ),
                 ),
               ),
-            ]
+            ],
           ),
         ),
       ),

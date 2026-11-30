@@ -50,8 +50,12 @@ class ApiClient {
     // Call _ensureSuccess(response), decode the JSON object, and return Experience.fromJson(...)
     final response = await _client.post(
       _uri('/api/v1/experiences/'),
-      headers: {'Accept': 'application/json', 'Content-Type':'application/json; charset=UTF-8', 'Authorization': 'Token $token'},
-      body: jsonEncode(experience.toJson())
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json; charset=UTF-8',
+        'Authorization': 'Token $token',
+      },
+      body: jsonEncode(experience.toJson()),
     );
     _ensureSuccess(response);
     return Experience.fromJson(jsonDecode(response.body));
@@ -85,7 +89,7 @@ class ApiClient {
     }
     throw ApiException(response.statusCode, response.body);
   }
-  
+
   Future<List<Skill>> getSkills() async {
     final response = await _client.get(
       _uri('/api/v1/skill/'),
@@ -99,17 +103,17 @@ class ApiClient {
         .toList();
   }
 
-  Future<Skill> createSkill(
-    Skill skill, {
-    required String token,
-  }) async {
+  Future<Skill> createSkill(Skill skill, {required String token}) async {
     final response = await _client.post(
       _uri('/api/v1/skill/'),
-      headers: {'Accept': 'application/json', 'Content-Type':'application/json; charset=UTF-8', 'Authorization': 'Token $token'},
-      body: jsonEncode(skill.toJson())
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json; charset=UTF-8',
+        'Authorization': 'Token $token',
+      },
+      body: jsonEncode(skill.toJson()),
     );
     _ensureSuccess(response);
     return Skill.fromJson(jsonDecode(response.body));
   }
-
 }

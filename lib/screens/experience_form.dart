@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:myportofolio_mobile/models/experience.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/services/api_client.dart';
+
 class ExperienceFormPage extends StatefulWidget {
   const ExperienceFormPage({super.key});
 
@@ -82,6 +83,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
       if (mounted) setState(() => _isSubmitting = false);
     }
   }
+
   final List<String> _categories = [
     'Part Time',
     'Full Time',
@@ -93,11 +95,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Center(
-          child: Text(
-            'Add Experience Form',
-          ),
-        ),
+        title: const Center(child: Text('Add Experience Form')),
         backgroundColor: Colors.indigo,
         foregroundColor: Colors.white,
       ),
@@ -158,7 +156,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                   },
                 ),
               ),
-          
+
               // === Category ===
               Padding(
                 padding: const EdgeInsets.all(8.0),
@@ -171,10 +169,12 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                   ),
                   initialValue: _category,
                   items: _categories
-                      .map((category) => DropdownMenuItem(
-                            value: category,
-                            child: Text(category),
-                          ))
+                      .map(
+                        (category) => DropdownMenuItem(
+                          value: category,
+                          child: Text(category),
+                        ),
+                      )
                       .toList(),
                   onChanged: (String? newValue) {
                     setState(() {
@@ -190,8 +190,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                   padding: const EdgeInsets.all(8.0),
                   child: ElevatedButton(
                     style: ButtonStyle(
-                      backgroundColor:
-                          WidgetStateProperty.all(Colors.indigo),
+                      backgroundColor: WidgetStateProperty.all(Colors.indigo),
                     ),
                     onPressed: _isSubmitting ? null : _submit,
                     child: const Text(
@@ -201,7 +200,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                   ),
                 ),
               ),
-            ]
+            ],
           ),
         ),
       ),

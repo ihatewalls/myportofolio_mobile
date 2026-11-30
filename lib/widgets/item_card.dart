@@ -22,20 +22,33 @@ class ItemCard extends StatelessWidget {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
             ..showSnackBar(
-              SnackBar(content: Text("Kamu telah menekan tombol ${item.name}!"))
+              SnackBar(
+                content: Text("Kamu telah menekan tombol ${item.name}!"),
+              ),
             );
           if (item.name == "Add Experience") {
             if (await ensureLoggedIn(context)) return;
             if (!context.mounted) return;
-            Navigator.push(context, MaterialPageRoute(builder: (context) => const ExperienceFormPage()));
-          } 
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ExperienceFormPage(),
+              ),
+            );
+          }
           if (item.name == "Add Skill") {
             if (await ensureLoggedIn(context)) return;
             if (!context.mounted) return;
-            Navigator.push(context, MaterialPageRoute(builder: (context) => const SkillFormPage()));
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const SkillFormPage()),
+            );
           }
           if (item.name == "Show Experiences") {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => const ExperienceList()));
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const ExperienceList()),
+            );
           }
         },
         child: Container(
@@ -44,11 +57,7 @@ class ItemCard extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
-                  item.icon,
-                  color: Colors.white,
-                  size: 30.0,
-                ),
+                Icon(item.icon, color: Colors.white, size: 30.0),
                 const Padding(padding: EdgeInsets.all(3)),
                 Text(
                   item.name,

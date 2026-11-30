@@ -4,6 +4,7 @@ import 'package:myportofolio_mobile/theme_notifier.dart';
 import 'package:myportofolio_mobile/services/api_client.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:provider/provider.dart';
+
 void main() {
   runApp(MyApp(apiClient: ApiClient()));
 }
@@ -19,28 +20,36 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         Provider.value(value: apiClient),
-        ChangeNotifierProvider(create: (_) => AuthState(apiClient))
+        ChangeNotifierProvider(create: (_) => AuthState(apiClient)),
       ],
       child: ValueListenableBuilder<ThemeMode>(
-      valueListenable: themeNotifier,
-      builder: (context, mode, _) {
-        return MaterialApp(
-          title: 'MyPortofolio',
-          theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(brightness: Brightness.light, seedColor: Colors.indigo, secondary: Colors.amber[700]),
-            brightness: Brightness.light,
-            useMaterial3: true,
-          ),
-          darkTheme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(brightness: Brightness.dark, seedColor: Colors.indigo, secondary: Colors.amber[700]),
-            brightness: Brightness.dark,
-            useMaterial3: true,
-          ),
-          themeMode: mode,
-          home: MyHomePage(),
-        );
-      }
-      )
+        valueListenable: themeNotifier,
+        builder: (context, mode, _) {
+          return MaterialApp(
+            title: 'MyPortofolio',
+            theme: ThemeData(
+              colorScheme: ColorScheme.fromSeed(
+                brightness: Brightness.light,
+                seedColor: Colors.indigo,
+                secondary: Colors.amber[700],
+              ),
+              brightness: Brightness.light,
+              useMaterial3: true,
+            ),
+            darkTheme: ThemeData(
+              colorScheme: ColorScheme.fromSeed(
+                brightness: Brightness.dark,
+                seedColor: Colors.indigo,
+                secondary: Colors.amber[700],
+              ),
+              brightness: Brightness.dark,
+              useMaterial3: true,
+            ),
+            themeMode: mode,
+            home: MyHomePage(),
+          );
+        },
+      ),
     );
   }
 }

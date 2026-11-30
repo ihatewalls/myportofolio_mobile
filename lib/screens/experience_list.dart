@@ -64,7 +64,7 @@ class _ExperienceListState extends State<ExperienceList> {
           }
 
           final experiences = snapshot.data ?? const <Experience>[];
-          if (experiences.isEmpty){
+          if (experiences.isEmpty) {
             return RefreshIndicator(
               onRefresh: _reload,
               child: SingleChildScrollView(
@@ -90,17 +90,17 @@ class _ExperienceListState extends State<ExperienceList> {
           // (showing experience.title, experience.techStack, and experience.description)
           // and navigates to ExperienceDetail(experience: experience) on tap.
           return RefreshIndicator(
-              onRefresh: _reload,
-              child: ListView.builder(
-                      itemCount: experiences.length,
-                      itemBuilder: (context, index) {
-                        final exp = experiences[index];
-                        return ListTile(
-                          title: Text(exp.title),
-                          subtitle: Text(exp.description),
-                        );
-                      },
-                    ),
+            onRefresh: _reload,
+            child: ListView.builder(
+              itemCount: experiences.length,
+              itemBuilder: (context, index) {
+                final exp = experiences[index];
+                return ListTile(
+                  title: Text(exp.title),
+                  subtitle: Text(exp.description),
+                );
+              },
+            ),
           );
         },
       ),

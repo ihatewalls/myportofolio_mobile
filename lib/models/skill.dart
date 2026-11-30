@@ -14,8 +14,7 @@ class Skill {
 
   // TODO: Implement factory Skill.fromJson(Map<String, dynamic> json)
   // delegating to _$SkillFromJson(json)
-  factory Skill.fromJson(Map<String, dynamic> json) =>
-      _$SkillFromJson(json);
+  factory Skill.fromJson(Map<String, dynamic> json) => _$SkillFromJson(json);
 
   @JsonKey(includeToJson: false)
   final String? id;
